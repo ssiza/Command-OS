@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #080a0d;
+  --bg-surface: #10151b;
+  --bg-elevated: #161e28;
+  --border-subtle: #222b35;
+  --border-active: #344456;
+  --accent-lime: #b5f36b;
+  --accent-cyan: #55c7ff;
+  --accent-violet: #a78bfa;
+  --accent-amber: #f59e0b;
+  --accent-red: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-void);
+  color: #f1f5f9;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Restrained tactical grid that frames without adding visual noise */
+.bg-tactical-grid {
+  background-color: #080a0d;
+  background-image:
+    linear-gradient(to right, rgba(34, 43, 53, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 43, 53, 0.2) 1px, transparent 1px),
+    linear-gradient(to right, rgba(85, 199, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(85, 199, 255, 0.045) 1px, transparent 1px);
+  background-size:
+    36px 36px,
+    36px 36px,
+    144px 144px,
+    144px 144px;
+}
+
+.panel-surface {
+  background-color: #10151b;
+  border: 1px solid #283341;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Custom thin technical scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #080a0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b3746;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4f63;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-dash-flow {
+  animation: dash-flow 1.4s linear infinite;
+}
